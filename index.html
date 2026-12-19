@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="Портфолио Шилова Артема Игоревича — QA Engineer. Ручное тестирование, Java, JUnit, Maven, Git и CI.">
+  <title>Шилов Артем Игоревич — QA Engineer</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #657187;
+      --muted-2: #8792a5;
+      --paper: #f5f7fb;
+      --white: #fff;
+      --line: #e5eaf2;
+      --navy: #101a2d;
+      --navy-2: #172641;
+      --blue: #4777f5;
+      --blue-2: #6b91ff;
+      --cyan: #38c4cf;
+      --green: #2da987;
+      --shadow: 0 18px 55px rgba(24, 39, 68, .08);
+      --radius: 22px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(245,247,251,.88); backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(220,227,238,.8);
+    }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      color: #fff; background: linear-gradient(135deg, var(--blue), #254ec5); font-size: 13px;
+      box-shadow: 0 8px 18px rgba(71,119,245,.25);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #4f5c72; font-size: 13px; font-weight: 650; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta { padding: 10px 16px; border-radius: 999px; background: var(--navy); color: #fff !important; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 12px; color: var(--ink); }
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(71,119,245,.34), transparent 28%),
+        radial-gradient(circle at 14% 100%, rgba(56,196,207,.14), transparent 34%),
+        linear-gradient(125deg, #0d1729 0%, #14233d 58%, #1a2e50 100%);
+      padding: 92px 0 76px;
+    }
+    .hero:before {
+      content: ""; position: absolute; width: 520px; height: 520px; border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%; right: -120px; top: -210px; box-shadow: 0 0 0 48px rgba(255,255,255,.025), 0 0 0 100px rgba(255,255,255,.018);
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 64px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #a9c0ff; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 26px; height: 1px; background: var(--cyan); }
+    h1 { margin: 20px 0 16px; max-width: 700px; font-size: clamp(42px, 6vw, 72px); line-height: 1.04; letter-spacing: -.055em; font-weight: 800; }
+    .hero-role { margin: 0; color: #d7e1f3; font-size: clamp(18px, 2.2vw, 23px); font-weight: 550; }
+    .hero-copy { max-width: 620px; margin: 20px 0 0; color: #aab8cf; font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 19px; border-radius: 12px; font-size: 13px; font-weight: 750; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 10px 25px rgba(71,119,245,.25); }
+    .btn-primary:hover { background: #3768ed; }
+    .btn-ghost { border: 1px solid rgba(255,255,255,.2); color: #fff; background: rgba(255,255,255,.04); }
+    .btn-light { background: #eef3ff; color: #315ed1; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .hero-tags span { border: 1px solid rgba(255,255,255,.14); color: #c9d5e9; border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 650; background: rgba(255,255,255,.035); }
+    .hero-panel {
+      position: relative; padding: 22px; border-radius: 24px; border: 1px solid rgba(255,255,255,.13);
+      background: linear-gradient(150deg, rgba(255,255,255,.1), rgba(255,255,255,.035));
+      box-shadow: 0 30px 80px rgba(0,0,0,.2); backdrop-filter: blur(10px);
+    }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.12); color: #b6c4da; font-size: 11px; }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 7px; height: 7px; border-radius: 50%; background: #6c7d98; }
+    .panel-code { margin: 20px 0 0; color: #dce7f8; font: 12px/2.05 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+    .panel-code .c { color: #70d7cf; }
+    .panel-code .k { color: #9db8ff; }
+    .panel-code .v { color: #f3c77a; }
+    .panel-foot { display: flex; justify-content: space-between; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); color: #93a6c2; font-size: 10px; }
+    .stats { position: relative; margin-top: -1px; background: #fff; border-bottom: 1px solid var(--line); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    .stat { padding: 24px 28px; display: flex; align-items: center; gap: 15px; border-right: 1px solid var(--line); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border: 0; }
+    .stat strong { font-size: 25px; letter-spacing: -.05em; }
+    .stat span { display: block; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .stat-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 13px; color: var(--blue); background: #eef3ff; font-size: 18px; }
+    section { padding: 92px 0; }
+    .section-head { max-width: 690px; margin-bottom: 34px; }
+    .section-kicker { color: var(--blue); font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 10px 0 12px; font-size: clamp(30px, 4vw, 43px); line-height: 1.13; letter-spacing: -.045em; }
+    .section-lead { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+    .about-copy { color: #536077; font-size: 15px; line-height: 1.9; }
+    .about-copy p { margin: 0 0 14px; }
+    .principles { display: grid; gap: 12px; }
+    .principle { display: flex; gap: 14px; align-items: flex-start; padding: 17px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+    .principle b { display: block; margin-bottom: 3px; font-size: 13px; }
+    .principle span { color: var(--muted); font-size: 12px; }
+    .principle-icon { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 34px; border-radius: 11px; color: var(--blue); background: #eef3ff; font-weight: 800; }
+    .skills { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    .skill { padding: 17px 18px; border: 1px solid var(--line); border-radius: 15px; background: #fbfcff; }
+    .skill strong { display: block; font-size: 13px; }
+    .skill small { color: var(--muted); font-size: 11px; }
+    .projects { padding-bottom: 70px; }
+    .project-card { margin-bottom: 24px; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
+    .project-head { padding: 30px 34px 26px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); }
+    .project-number { color: #9aa6ba; font-size: 11px; font-weight: 850; letter-spacing: .14em; }
+    .project-title { margin: 7px 0 7px; font-size: 25px; letter-spacing: -.035em; }
+    .project-subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+    .project-type { white-space: nowrap; padding: 7px 11px; color: #315ed1; background: #eef3ff; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .project-body { padding: 30px 34px 34px; }
+    .project-grid { display: grid; grid-template-columns: 1fr .8fr; gap: 34px; }
+    .project-body h3 { margin: 0 0 12px; font-size: 14px; }
+    .project-body p { margin: 0 0 14px; color: #59667d; font-size: 13px; line-height: 1.85; }
+    .project-body ul { margin: 0; padding-left: 18px; color: #59667d; font-size: 13px; line-height: 1.9; }
+    .metric-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 22px; }
+    .metric { padding: 14px; border-radius: 14px; background: #f5f7fc; }
+    .metric strong { display: block; font-size: 23px; letter-spacing: -.05em; }
+    .metric span { color: var(--muted); font-size: 10px; font-weight: 650; }
+    .tool-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tool-list span { padding: 6px 9px; border: 1px solid #e6ebf4; border-radius: 8px; color: #5b6980; font-size: 10px; font-weight: 750; }
+    .artifact-list { display: grid; gap: 9px; margin-top: 4px; }
+    .artifact-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: #31415d; font-size: 12px; font-weight: 700; transition: border .2s, background .2s; }
+    .artifact-link:hover { border-color: #b7c8ff; background: #f5f8ff; }
+    .artifact-link span:last-child { color: var(--blue); font-size: 16px; }
+    .bug-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 20px; }
+    .bug { padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcff; }
+    .bug small { color: var(--blue); font-size: 10px; font-weight: 850; letter-spacing: .1em; }
+    .bug b { display: block; margin-top: 6px; font-size: 12px; line-height: 1.5; }
+    .evidence { padding-top: 18px; }
+    .evidence-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .evidence-card { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .evidence-card button { display: block; width: 100%; padding: 0; border: 0; background: #e9edf4; cursor: zoom-in; }
+    .evidence-card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top center; transition: transform .35s; }
+    .evidence-card button:hover img { transform: scale(1.025); }
+    .evidence-caption { padding: 13px 15px 15px; }
+    .evidence-caption b { display: block; font-size: 12px; }
+    .evidence-caption a { color: var(--blue); font-size: 11px; font-weight: 700; }
+    .certificates { background: #fff; border-top: 1px solid var(--line); }
+    .cert-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .cert-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: transform .2s, box-shadow .2s; }
+    .cert-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .cert-preview { display: block; padding: 12px; background: #f1f4fa; }
+    .cert-preview img { display: block; width: 100%; border-radius: 8px; box-shadow: 0 6px 20px rgba(24,39,68,.1); }
+    .cert-info { padding: 16px 18px 18px; }
+    .cert-info b { display: block; min-height: 42px; font-size: 13px; line-height: 1.5; }
+    .cert-info small { display: block; margin: 5px 0 12px; color: var(--muted); font-size: 10px; }
+    .cert-info a { color: var(--blue); font-size: 11px; font-weight: 800; }
+    .contact { color: #fff; background: linear-gradient(120deg, #101a2d, #1a3156); }
+    .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .contact h2 { margin-bottom: 8px; }
+    .contact p { margin: 0; color: #aebbd0; font-size: 14px; }
+    .contact .btn { flex: 0 0 auto; }
+    footer { padding: 22px 0; background: #0c1423; color: #8290a7; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    .footer-inner a { color: #c4d2e8; }
+    .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(7,13,24,.88); }
+    .modal.open { display: flex; }
+    .modal img { max-width: min(1200px, 96vw); max-height: 88vh; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 80px rgba(0,0,0,.4); }
+    .modal-close { position: absolute; top: 20px; right: 24px; border: 1px solid rgba(255,255,255,.25); color: #fff; background: rgba(255,255,255,.08); border-radius: 999px; padding: 9px 13px; cursor: pointer; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      .hero-panel { max-width: 560px; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .project-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 30px, var(--max)); }
+      .nav { min-height: 64px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; left: 15px; right: 15px; top: 62px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 14px; }
+      .nav-links.open { display: flex; }
+      .nav-cta { text-align: center; }
+      .hero { padding: 66px 0 52px; }
+      h1 { font-size: clamp(40px, 13vw, 58px); }
+      .hero-copy { font-size: 14px; }
+      .hero-panel { padding: 16px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat, .stat:first-child { padding: 15px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .stat:last-child { border-bottom: 0; }
+      section { padding: 68px 0; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .skill { padding: 13px; }
+      .project-head { padding: 22px 20px; flex-direction: column; gap: 12px; }
+      .project-body { padding: 22px 20px 24px; }
+      .project-title { font-size: 21px; }
+      .metric-row { grid-template-columns: repeat(3,1fr); }
+      .metric { padding: 10px; }
+      .metric strong { font-size: 20px; }
+      .bug-list, .evidence-grid, .cert-grid { grid-template-columns: 1fr; }
+      .evidence-card img { aspect-ratio: 16/9; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark">АШ</span>
+        <span>АРТЕМ ШИЛОВ<small>QA PORTFOLIO</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Меню ☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">Обо мне</a>
+        <a href="#skills">Навыки</a>
+        <a href="#projects">Проекты</a>
+        <a href="#certificates">Сертификаты</a>
+        <a class="nav-cta" href="#contact">Контакты ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Портфолио специалиста по тестированию</div>
+          <h1>Шилов Артем<br>Игоревич</h1>
+          <p class="hero-role">QA Engineer · Manual QA · Java</p>
+          <p class="hero-copy">
+            Проверяю веб-приложения, проектирую тестовые сценарии, документирую дефекты
+            и осваиваю автоматизацию тестирования на Java. Здесь собраны практические
+            проекты, результаты проверок и подтверждения обучения.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Смотреть проекты <span>↓</span></a>
+            <a class="btn btn-ghost" href="https://github.com/ArtemShilov-lab" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+          <div class="hero-tags">
+            <span>Функциональное тестирование</span>
+            <span>Тест-дизайн</span>
+            <span>JUnit · Maven</span>
+            <span>Git · CI</span>
+          </div>
+        </div>
+        <div class="hero-panel reveal" aria-label="Краткая карточка QA-профиля">
+          <div class="panel-top"><span>qa_profile.json</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <pre class="panel-code"><span class="c">// Основной фокус</span>
+{
+  <span class="k">"role"</span>: <span class="v">"QA Engineer"</span>,
+  <span class="k">"manual"</span>: [
+    <span class="v">"checklists"</span>,
+    <span class="v">"test cases"</span>,
+    <span class="v">"bug reports"</span>
+  ],
+  <span class="k">"automation"</span>: [
+    <span class="v">"Java"</span>,
+    <span class="v">"JUnit"</span>,
+    <span class="v">"Maven"</span>
+  ],
+  <span class="k">"workflow"</span>: <span class="v">"Git + CI"</span>
+}</pre>
+          <div class="panel-foot"><span>ПРАКТИЧЕСКИЕ ПРОЕКТЫ</span><span>2026</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="wrap stats-grid">
+        <div class="stat"><div class="stat-icon">▤</div><div><strong>02</strong><span>проекта в портфолио</span></div></div>
+        <div class="stat"><div class="stat-icon">✓</div><div><strong>66</strong><span>автотестов в Java-проекте</span></div></div>
+        <div class="stat"><div class="stat-icon">✦</div><div><strong>03</strong><span>свидетельства Нетологии</span></div></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-kicker">01 / Профиль</div>
+          <h2>Обо мне</h2>
+          <p class="section-lead">Начинающий QA-инженер. Сочетаю практики ручного тестирования с базовыми навыками автоматизации на Java.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>В учебных проектах проходил полный цикл тестирования: изучал требования, составлял чек-листы и тест-кейсы, проверял позитивные и негативные сценарии, воспроизводил дефекты и оформлял баг-репорты.</p>
+            <p>В командном Java-проекте работал с unit-тестами, Maven и Git: проверял бизнес-логику банковских счетов, исправлял дефекты в своей ветке и участвовал в объединении изменений через Pull Request.</p>
+            <p>Мне важно не просто найти несоответствие, а сделать его воспроизводимым и понятным для команды разработки.</p>
+          </div>
+          <div class="principles reveal">
+            <div class="principle"><div class="principle-icon">01</div><div><b>Системный подход</b><span>Проверки по сценариям, состояниям и граничным значениям.</span></div></div>
+            <div class="principle"><div class="principle-icon">02</div><div><b>Понятная документация</b><span>Чек-листы, тест-кейсы и баг-репорты с шагами воспроизведения.</span></div></div>
+            <div class="principle"><div class="principle-icon">03</div><div><b>Техническая база</b><span>Java, JUnit, Maven, Git и понимание CI-процесса.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-kicker">02 / Инструменты</div>
+          <h2>Навыки и технологии</h2>
+          <p class="section-lead">Инструменты и практики, которые использовались в представленных проектах.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill"><strong>Ручное тестирование</strong><small>Functional · Positive / Negative</small></div>
+          <div class="skill"><strong>Тест-дизайн</strong><small>Чек-листы · Тест-кейсы</small></div>
+          <div class="skill"><strong>Документирование</strong><small>Bug reports · Приоритеты</small></div>
+          <div class="skill"><strong>Тестирование границ</strong><small>Boundary Value Analysis</small></div>
+          <div class="skill"><strong>Chrome DevTools</strong><small>Elements · Network · Preview</small></div>
+          <div class="skill"><strong>Java 11</strong><small>Основы ООП · Работа с классами</small></div>
+          <div class="skill"><strong>JUnit</strong><small>Unit-тесты · Assertions</small></div>
+          <div class="skill"><strong>Maven</strong><small>Сборка · Запуск тестов</small></div>
+          <div class="skill"><strong>Git</strong><small>Ветки · Коммиты · Merge</small></div>
+          <div class="skill"><strong>GitHub</strong><small>Issues · Pull Requests</small></div>
+          <div class="skill"><strong>GitHub Actions</strong><small>CI workflow</small></div>
+          <div class="skill"><strong>JaCoCo</strong><small>Отчёт о покрытии кода</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-kicker">03 / Практика</div>
+          <h2>Проекты</h2>
+          <p class="section-lead">Два учебных проекта: индивидуальная работа по ручному тестированию интернет-магазина и командный проект по тестированию Java-приложения.</p>
+        </div>
+
+        <article class="project-card reveal">
+          <div class="project-head">
+            <div>
+              <div class="project-number">PROJECT 01 · MANUAL QA</div>
+              <h3 class="project-title">Тестирование интернет-магазина Henderson</h3>
+              <p class="project-subtitle">Курсовой проект · Объект тестирования: <a href="https://henderson.ru/" target="_blank" rel="noopener" style="color:#4777f5;font-weight:700">henderson.ru ↗</a></p>
+            </div>
+            <span class="project-type">Ручное тестирование</span>
+          </div>
+          <div class="project-body">
+            <div class="project-grid">
+              <div>
+                <h3>Задача и выполненная работа</h3>
+                <p>Проверить ключевые пользовательские сценарии интернет-магазина и оформить результаты тестирования в виде структурированных артефактов.</p>
+                <ul>
+                  <li>Составлен многоуровневый чек-лист профиля зарегистрированного пользователя: личные данные, клубная карта, уведомления и выход.</li>
+                  <li>Подготовлено 10 тест-кейсов авторизации: позитивные и негативные сценарии, проверка номера телефона и кода подтверждения.</li>
+                  <li>Оформлено 3 баг-репорта по результатам проверки поиска и отображения скидок.</li>
+                  <li>Проверено отображение минимальной и максимальной цены товара: 1 ₽ и 10 000 000 ₽.</li>
+                  <li>В Chrome DevTools исследован сетевой запрос <code>GET /Delivery/v1/GetCountries</code> и его Preview.</li>
+                </ul>
+                <div class="bug-list">
+                  <div class="bug"><small>BUG-001</small><b>По запросу «пиджак» отображались товары из категории «носки».</b></div>
+                  <div class="bug"><small>BUG-002</small><b>Цена со скидкой превышала цену без скидки.</b></div>
+                  <div class="bug"><small>BUG-003</small><b>Процент скидки не соответствовал расчёту по ценам.</b></div>
+                </div>
+                <div class="tool-list"><span>Manual QA</span><span>Test Design</span><span>Chrome DevTools</span><span>Network</span><span>Google Sheets</span></div>
+              </div>
+              <div>
+                <h3>Артефакты проекта</h3>
+                <div class="artifact-list">
+                  <a class="artifact-link" href="https://docs.google.com/spreadsheets/d/1GEf0kHB0e5464cRPbEaB4IZ9ne17ZBur1pKCEXXL860/edit?gid=0#gid=0" target="_blank" rel="noopener"><span>Чек-лист профиля</span><span>↗</span></a>
+                  <a class="artifact-link" href="https://docs.google.com/spreadsheets/d/1QCwllroxMEG372QNvEm0hQHy5UpIPxiK2Pe6vS5bgDw/edit?gid=0#gid=0" target="_blank" rel="noopener"><span>Тест-кейсы авторизации</span><span>↗</span></a>
+                  <a class="artifact-link" href="https://docs.google.com/spreadsheets/d/1WGz_awMSP6ktAmudUYaXxGQP6Xl7gwB4v6xXeh85BKw/edit?gid=0#gid=0" target="_blank" rel="noopener"><span>Баг-репорты</span><span>↗</span></a>
+                  <a class="artifact-link" href="https://drive.google.com/file/d/1d5DPBibgzuaXERgN76zsdA9kSv-6eCFv/view" target="_blank" rel="noopener"><span>Скриншот: цена 1 ₽</span><span>↗</span></a>
+                  <a class="artifact-link" href="https://drive.google.com/file/d/1qrGNMIUi5IsdqfJf0WucA7UcPgN6hd0Y/view" target="_blank" rel="noopener"><span>Скриншот: цена 10 000 000 ₽</span><span>↗</span></a>
+                  <a class="artifact-link" href="https://drive.google.com/file/d/1oIH2nM8RFXUhC3Q-X419YPi3YaAn-5M_/view" target="_blank" rel="noopener"><span>GET GetCountries: Preview</span><span>↗</span></a>
+                </div>
+                <div class="metric-row">
+                  <div class="metric"><strong>10</strong><span>тест-кейсов</span></div>
+                  <div class="metric"><strong>3</strong><span>баг-репорта</span></div>
+                  <div class="metric"><strong>2</strong><span>граничные цены</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-head">
+            <div>
+              <div class="project-number">PROJECT 02 · JAVA QA</div>
+              <h3 class="project-title">Java Team Diplom — тестирование банковских счетов</h3>
+              <p class="project-subtitle">Командный проект · Совместная работа с одногруппницей</p>
+            </div>
+            <span class="project-type">Автоматизация тестов</span>
+          </div>
+          <div class="project-body">
+            <div class="project-grid">
+              <div>
+                <h3>Задача и личный вклад</h3>
+                <p>Протестировать и исправить логику приложения для операций со сберегательным и кредитным банковскими счетами.</p>
+                <ul>
+                  <li>Вёл направление <code>CreditAccount</code>: анализировал требования к конструктору, оплате, пополнению и расчёту процентов.</li>
+                  <li>Разработал и запускал 35 unit-тестов для <code>CreditAccount</code>, включая проверки граничных значений и некорректных операций.</li>
+                  <li>Оформлял дефекты в GitHub Issues и исправлял найденные ошибки в ветке <code>credit</code>.</li>
+                  <li>Работал с ветками <code>credit</code> и <code>saving</code>, Pull Request и объединением изменений в <code>main</code>.</li>
+                  <li>Совместно с напарницей проверили итоговую сборку Maven после объединения веток.</li>
+                </ul>
+                <div class="tool-list"><span>Java 11</span><span>JUnit</span><span>Maven</span><span>Git</span><span>GitHub Actions</span><span>JaCoCo</span></div>
+              </div>
+              <div>
+                <h3>Результат итогового прогона</h3>
+                <p>После объединения веток выполнена команда <code>mvn verify</code>. Все тесты обоих классов прошли успешно.</p>
+                <div class="metric-row">
+                  <div class="metric"><strong>66</strong><span>всего тестов</span></div>
+                  <div class="metric"><strong>35</strong><span>CreditAccount</span></div>
+                  <div class="metric"><strong>31</strong><span>SavingAccount</span></div>
+                </div>
+                <div class="metric-row">
+                  <div class="metric"><strong>0</strong><span>Failures</span></div>
+                  <div class="metric"><strong>0</strong><span>Errors</span></div>
+                  <div class="metric"><strong style="color:#239a76">✓</strong><span>BUILD SUCCESS</span></div>
+                </div>
+                <div class="artifact-list" style="margin-top:18px">
+                  <a class="artifact-link" href="https://github.com/ArtemShilov-lab/JavaQA-Team-Diplom" target="_blank" rel="noopener"><span>Репозиторий проекта на GitHub</span><span>↗</span></a>
+                  <a class="artifact-link" href="https://github.com/ArtemShilov-lab/JavaQA-Team-Diplom/issues" target="_blank" rel="noopener"><span>Баг-репорты и Issues</span><span>↗</span></a>
+                  <a class="artifact-link" href="https://github.com/ArtemShilov-lab/JavaQA-Team-Diplom/actions" target="_blank" rel="noopener"><span>CI / GitHub Actions</span><span>↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="evidence reveal">
+          <div class="section-head">
+            <div class="section-kicker">PROJECT 01 / EVIDENCE</div>
+            <h2 style="font-size:27px">Примеры выполненных проверок</h2>
+            <p class="section-lead">Фрагменты доказательной базы из курсового проекта Henderson.</p>
+          </div>
+          <div class="evidence-grid">
+            <div class="evidence-card">
+              <button type="button" class="lightbox-trigger" data-full="assets/evidence/min-price.webp" aria-label="Открыть скриншот минимальной цены"><img src="assets/evidence/min-price.webp" alt="Карточка товара Henderson с ценой 1 рубль и открытыми DevTools" loading="lazy"></button>
+              <div class="evidence-caption"><b>Проверка минимальной цены — 1 ₽</b><a href="https://drive.google.com/file/d/1d5DPBibgzuaXERgN76zsdA9kSv-6eCFv/view" target="_blank" rel="noopener">Открыть оригинал ↗</a></div>
+            </div>
+            <div class="evidence-card">
+              <button type="button" class="lightbox-trigger" data-full="assets/evidence/max-price.webp" aria-label="Открыть скриншот максимальной цены"><img src="assets/evidence/max-price.webp" alt="Карточка товара Henderson с ценой 10 миллионов рублей и открытыми DevTools" loading="lazy"></button>
+              <div class="evidence-caption"><b>Проверка максимальной цены — 10 000 000 ₽</b><a href="https://drive.google.com/file/d/1qrGNMIUi5IsdqfJf0WucA7UcPgN6hd0Y/view" target="_blank" rel="noopener">Открыть оригинал ↗</a></div>
+            </div>
+            <div class="evidence-card">
+              <button type="button" class="lightbox-trigger" data-full="assets/evidence/getcountries-network.webp" aria-label="Открыть скриншот запроса GetCountries"><img src="assets/evidence/getcountries-network.webp" alt="Chrome DevTools Network: GET запрос GetCountries и вкладка Preview" loading="lazy"></button>
+              <div class="evidence-caption"><b>Анализ GET-запроса GetCountries</b><a href="https://drive.google.com/file/d/1oIH2nM8RFXUhC3Q-X419YPi3YaAn-5M_/view" target="_blank" rel="noopener">Открыть оригинал ↗</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="certificates" id="certificates">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-kicker">04 / Обучение</div>
+          <h2>Сертификаты</h2>
+          <p class="section-lead">Свидетельства об обучении Нетологии. Каждый документ можно открыть в формате PDF.</p>
+        </div>
+        <div class="cert-grid">
+          <article class="cert-card reveal">
+            <a class="cert-preview" href="assets/certificates/manual-testing.pdf" target="_blank" rel="noopener"><img src="assets/certificates/manual-testing-preview.png" alt="Свидетельство Нетологии: Ручное тестирование веб-приложений" loading="lazy"></a>
+            <div class="cert-info"><b>Ручное тестирование веб-приложений</b><small>Нетология · 2026 · IQA-146-9231339</small><a href="assets/certificates/manual-testing.pdf" target="_blank" rel="noopener">Открыть PDF ↗</a></div>
+          </article>
+          <article class="cert-card reveal">
+            <a class="cert-preview" href="assets/certificates/java.pdf" target="_blank" rel="noopener"><img src="assets/certificates/java-preview.png" alt="Свидетельство Нетологии: Java для тестировщиков" loading="lazy"></a>
+            <div class="cert-info"><b>Java для тестировщиков</b><small>Нетология · 2026 · JAVAQA-146-9231339</small><a href="assets/certificates/java.pdf" target="_blank" rel="noopener">Открыть PDF ↗</a></div>
+          </article>
+          <article class="cert-card reveal">
+            <a class="cert-preview" href="assets/certificates/git.pdf" target="_blank" rel="noopener"><img src="assets/certificates/git-preview.png" alt="Свидетельство Нетологии: Git — система контроля версий" loading="lazy"></a>
+            <div class="cert-info"><b>Git — система контроля версий</b><small>Нетология · 2026 · GIT-155-9231339</small><a href="assets/certificates/git.pdf" target="_blank" rel="noopener">Открыть PDF ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <div class="section-kicker" style="color:#9db8ff">05 / Контакты</div>
+          <h2>Открыт к профессиональному диалогу</h2>
+          <p>Связаться со мной и посмотреть исходный код проектов можно через GitHub.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/ArtemShilov-lab" target="_blank" rel="noopener">Перейти в GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Шилов Артем Игоревич · QA Engineer Portfolio</span>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button class="modal-close" id="modalClose" type="button">Закрыть ✕</button>
+    <img id="modalImage" src="" alt="">
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const closeModal = () => {
+      modal.classList.remove('open');
+      modalImage.src = '';
+      document.body.style.overflow = '';
+    };
+    document.querySelectorAll('.lightbox-trigger').forEach(button => {
+      button.addEventListener('click', () => {
+        modalImage.src = button.dataset.full;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
